@@ -191,6 +191,24 @@
     .tab-btn { font-size: 12px; padding: 10px 2px; }
     .info-box { padding: 12px; }
   }
+
+/* 지급규정 및 계산기 */
+.tab-wrap{flex-wrap:wrap}
+.tab-btn{max-width:none;flex:1 1 27%;border-bottom:1px solid #d1d5db;border-radius:8px}
+.policy-area h2{font-size:19px;margin:0 0 16px;color:#1f2937}
+.policy-area h3{font-size:16px;margin:0 0 10px}
+.policy-area h4{margin:15px 0 10px}
+.policy-area .form-group{background:#fff;padding:17px;border:1px solid #dde3ea;border-radius:10px;margin-bottom:16px}
+.policy-area .rules ul{padding-left:23px}
+.policy-area .rules li{margin:5px 0}
+.policy-area .table-container{overflow-x:auto}
+.policy-area .rules-table{min-width:420px}
+.policy-area .muted{color:#64748b;font-size:13px}
+.policy-area .calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
+.policy-area .calc-grid label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:bold}
+.policy-area .calc-grid input,.policy-area .calc-grid select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:5px;font-size:15px;background:white}
+.policy-area .calc-result{padding:12px;background:#eef7f1;border-radius:6px;font-weight:bold;line-height:1.6}
+@media(max-width:640px){.tab-btn{flex:1 1 30%;font-size:12px;padding:11px 4px}.policy-area .form-group{padding:12px}}
 </style>
 </head>
 <body>
@@ -204,6 +222,9 @@
 <button class="tab-btn active" onclick="switchTab('tab1', '📌 경기지역본부 연락처', this)">경기지역본부</button>
 <button class="tab-btn" onclick="switchTab('tab2', '📋 대체희망자 정보', this)">대체희망자</button>
 <button class="tab-btn" onclick="switchTab('tab3', '📢 방송차량 관리정보', this)">방송차량 관리</button>
+ <button class="tab-btn" onclick="switchTab('tab4', '💳 체크카드 사용기준', this)">체크카드 기준</button>
+<button class="tab-btn" onclick="switchTab('tab5', '🍱 식비 지급기준', this)">식비 지급기준</button>
+<button class="tab-btn" onclick="switchTab('tab6', '🚗 유류비 계산기', this)">유류비 계산기</button>
 </div>
 <!-- 검색창 -->
 <div class="search-wrap" id="searchContainer">
@@ -280,11 +301,73 @@
 </div>
 </div>
 </div>
+<div class="tab-content" id="tab4"><div class="info-box policy-area"><h2>💳 체크카드 사용기준 및 지급규정</h2>
+<div class="form-group rules">
+<h3>1. 차량 비치 조합카드</h3>
+<p><strong>사용 가능 항목</strong></p>
+<ul><li>차량 주유비</li><li>차량 수리비</li><li>주차비</li><li>집회 식대: <strong>1인당 10,000원 초과 사용 절대 금지</strong></li></ul>
+<p><strong>필수 준수사항</strong></p>
+<ul><li>카드 사용 시 <strong>지출품의서 작성 필수</strong></li><li>카드는 반드시 차량 썬바이저 카드보관함의 지정 위치에 비치</li></ul>
+</div>
+<div class="form-group rules">
+<h3>2. 지부 조합카드</h3>
+<p><strong>사용 가능 항목</strong></p>
+<ul><li>지부장 조직활동 관련 비용(식대, 교통비 등)</li><li>승인된 지부 행사비: <strong>승인 지원금액 한도 내 사용</strong></li></ul>
+</div></div></div>
+<div class="tab-content" id="tab5"><div class="info-box policy-area"><h2>🍱 식비 지급기준</h2>
+<div class="form-group rules">
+<h3>3. 식비 지급기준</h3>
+<div class="table-container"><table class="rules-table"><thead><tr><th>구분</th><th>1인당 지급기준</th><th>적용 내용</th></tr></thead><tbody>
+<tr><td>대외 식비</td><td>50,000원</td><td>임대사 교섭</td></tr>
+<tr><td>일반 식비</td><td>10,000원</td><td>일반 식사</td></tr>
+<tr><td>석식</td><td>20,000원</td><td>회의 및 기타 활동 시 석식 발생</td></tr>
+</tbody></table></div>
+<p class="muted">※ 차량 비치 조합카드로 결제하는 집회 식대는 별도로 1인당 10,000원 초과 사용 금지</p>
+</div></div></div>
+<div class="tab-content" id="tab6"><div class="info-box policy-area"><h2>🚗 개인차량 유류비 지급기준 및 계산기</h2>
+<div class="form-group rules">
+<h3>4. 개인차량 유류비 지급기준</h3>
+<p>개인차량 사용 시 <strong>주행거리 ÷ 연료별 기준연비 × 해당 유가</strong>로 산출합니다.</p>
+<div class="table-container"><table class="rules-table"><thead><tr><th>차량 연료</th><th>기준연비</th><th>계산식</th></tr></thead><tbody>
+<tr><td>휘발유·경유</td><td>10km/L</td><td>주행거리 ÷ 10 × 유가</td></tr>
+<tr><td>가스(LPG)</td><td>7km/L</td><td>주행거리 ÷ 7 × 유가</td></tr>
+<tr><td>전기</td><td>4km/kWh</td><td>주행거리 ÷ 4 × 전기 충전단가</td></tr>
+</tbody></table></div>
+<h4>유류비 계산기</h4>
+<div class="calc-grid">
+<label>차량 종류<select id="fuelType">
+<option value="gasoline">휘발유</option><option value="diesel">경유</option><option value="lpg">가스(LPG)</option><option value="electric">전기차</option>
+</select></label>
+<label>주행거리 (km)<input id="travelKm" type="number" min="0" step="0.1" inputmode="decimal" placeholder="예: 120"></label>
+<label id="unitPriceLabel">유가 (원/L)<input id="unitPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="예: 1700"></label>
+
+</div>
+<p id="fuelNote" class="muted">휘발유 기준연비: 10km/L</p>
+<p id="fuelResult" class="calc-result" aria-live="polite">거리와 단가를 입력하면 계산 결과가 표시됩니다.</p>
+</div></div></div>
 <div class="footer">※ 번호 및 전화 연결 버튼을 누르면 바로 전화 연결이 가능합니다.</div>
 </div>
 </div>
 
 <script>
+function updateFuelResult(){
+const type=document.getElementById('fuelType').value;
+const electric=type==='electric';
+const rate=electric?4:(type==='lpg'?7:10);
+document.getElementById('unitPriceLabel').firstChild.textContent=electric?'충전단가 (원/kWh)':'유가 (원/L)';
+document.getElementById('fuelNote').textContent=electric?'전기차 기준전비: 4km/kWh':type==='lpg'?'LPG 기준연비: 7km/L':'휘발유·경유 기준연비: 10km/L';
+const kmText=document.getElementById('travelKm').value;
+const priceText=document.getElementById('unitPrice').value;
+const result=document.getElementById('fuelResult');
+if(kmText===''||priceText===''){result.textContent='거리와 단가를 입력하면 계산 결과가 표시됩니다.';return;}
+const km=Number(kmText),price=Number(priceText);
+if(!Number.isFinite(km)||!Number.isFinite(price)||km<0||price<0){result.textContent='0 이상의 거리와 단가를 입력해주세요.';return;}
+result.textContent='예상 지급액: '+Math.round(km/rate*price).toLocaleString('ko-KR')+'원 (거리 '+km.toLocaleString('ko-KR')+'km ÷ '+rate+'km/'+(electric?'kWh':'L')+' × '+price.toLocaleString('ko-KR')+'원)';
+}
+['fuelType','travelKm','unitPrice'].forEach(id=>document.getElementById(id).addEventListener('input',updateFuelResult));
+updateFuelResult();
+
+
 let db = {contacts:[],substitutes:[],vehicles:{insurance:{},oil_changes:[],inspections:[]}};
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const phone = x => `<a class="phone-btn" href="tel:${String(x).replace(/[^0-9+]/g,'')}">${esc(x)}</a>`;
@@ -305,7 +388,7 @@ function switchTab(tabId, titleText, button){
  document.getElementById(tabId).classList.add('active');
  button.classList.add('active');
  document.getElementById('pageTitle').textContent=titleText;
- document.getElementById('searchContainer').style.display=tabId==='tab3'?'none':'block';
+ document.getElementById('searchContainer').style.display=['tab1','tab2'].includes(tabId)?'block':'none';
  document.getElementById('searchInput').value='';filterTable();
 }
 function filterTable(){
