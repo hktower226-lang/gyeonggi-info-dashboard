@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 
 <html lang="ko">
 <head>
@@ -225,6 +224,7 @@
  <button class="tab-btn" onclick="switchTab('tab4', '💳 체크카드 사용기준', this)">체크카드 기준</button>
 <button class="tab-btn" onclick="switchTab('tab5', '🍱 식비 지급기준', this)">식비 지급기준</button>
 <button class="tab-btn" onclick="switchTab('tab6', '🚗 유류비 계산기', this)">유류비 계산기</button>
+<button class="tab-btn" onclick="switchTab('tab7', '📍 간부 근무지(대략)', this)">간부 근무지(대략)</button>
 </div>
 <!-- 검색창 -->
 <div class="search-wrap" id="searchContainer">
@@ -302,6 +302,7 @@
 </div>
 </div>
 </div>
+<div class="tab-content" id="tab7"><div class="info-box" style="padding-bottom:4px"><div class="section-card" style="margin-bottom:0"><strong>간부 근무지 참고 안내</strong><p style="margin:8px 0 0;line-height:1.6">경기본부 2026년 1~10월 명단의 최근 기록에 기재된 현장을 대략적인 시·군 기준으로 정리한 자료입니다. 일부 11월 현장 기록이 포함되어 있습니다. 실시간 근무지나 현재 출근 여부를 보증하지 않으며, 근무지 미확인자는 별도 표기했습니다.</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>직책</th><th>성명</th><th>대략 지역</th><th>명단상 최근 현장</th></tr></thead><tbody id="officerWorksitesBody"></tbody></table></div></div>
 <div class="tab-content" id="tab4"><div class="info-box policy-area"><h2>💳 체크카드 사용기준 및 지급규정</h2>
 <div class="form-group rules">
 <h3>1. 차량 비치 조합카드</h3>
@@ -375,6 +376,7 @@ const phone = x => `<a class="phone-btn" href="tel:${String(x).replace(/[^0-9+]/
 const td = (s,cls='') => `<td${cls?` class="${cls}"`:''}>${s}</td>`;
 function render(){
  document.getElementById('contactsBody').innerHTML=db.contacts.map(x=>`<tr>${td(esc(x.role),'role')}${td(esc(x.name),'name')}${td(phone(x.phone))}</tr>`).join('');
+ document.getElementById('officerWorksitesBody').innerHTML=(db.officerWorksites||[]).map(x=>`<tr>${td(esc(x.role),'role')}${td(esc(x.name),'name')}${td(esc(x.area),'location')}${td(esc(x.site))}</tr>`).join('');
  document.getElementById('substitutesBody').innerHTML=db.substitutes.map(x=>`<tr>${td(esc(x.order),'num')}${td(esc(x.name),'name')}${td(esc(x.location),'location')}${td(phone(x.phone))}${td(esc(x.note),'note')}</tr>`).join('');
  const v=db.vehicles;
  document.getElementById('insuranceExpiry').textContent=v.insurance.expiry||'';
@@ -389,7 +391,7 @@ function switchTab(tabId, titleText, button){
  document.getElementById(tabId).classList.add('active');
  button.classList.add('active');
  document.getElementById('pageTitle').textContent=titleText;
- document.getElementById('searchContainer').style.display=['tab1','tab2'].includes(tabId)?'block':'none';
+ document.getElementById('searchContainer').style.display=['tab1','tab2','tab7'].includes(tabId)?'block':'none';
  document.getElementById('searchInput').value='';filterTable();
 }
 function filterTable(){
